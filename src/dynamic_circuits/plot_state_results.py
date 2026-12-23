@@ -219,10 +219,61 @@ def scaling():
     save(fig, "scaling")
 
 
+def bell_results():
+    pairs = pd.read_csv(DATA / "state_pairs_full" / "scores.csv")
+    graph = pd.read_csv(DATA / "state_drift_full" / "programs.csv")
+    keys = ["device", "number", "arm"]
+    endpoints = pairs.groupby(keys).bell.mean().unstack()
+    state = graph.set_index(keys).thermal.unstack()
+    if not endpoints.index.equals(state.index):
+        raise ValueError("unmatched Bell programs")
+    x = 100 * (state.both - state.left)
+    y = 100 * (endpoints.both - endpoints.left)
+    fig, axis = plt.subplots(figsize=(3.47, 2.26), layout="constrained")
+    axis.axhline(0, color=INK, lw=0.7, ls="--")
+    axis.axvline(0, color=INK, lw=0.7, ls="--")
+    for device, color, marker in zip(
+        sorted(state.index.get_level_values("device").unique()),
+        [BLUE, RED, TEAL, "#71588D", "#996C15"],
+        ["o", "s", "^", "D", "v"],
+        strict=True,
+    ):
+        axis.scatter(
+            x.loc[device],
+            y.loc[device],
+            s=15,
+            color=color,
+            marker=marker,
+            edgecolor="white",
+            linewidth=0.3,
+            alpha=0.86,
+            label=device,
+        )
+    axis.set(
+        xlabel="Graph-state fidelity gain (points)",
+        ylabel="Bell fidelity gain (points)",
+        xlim=(-1, 25),
+        ylim=(-3.5, 9.5),
+        xticks=range(0, 26, 5),
+        yticks=range(-2, 9, 2),
+    )
+    axis.grid(color="#DFE5E8", lw=0.4)
+    axis.legend(
+        loc="lower center",
+        bbox_to_anchor=(0.5, 1.0),
+        ncol=3,
+        borderaxespad=0.03,
+        handletextpad=0.1,
+        columnspacing=0.75,
+    )
+    save(fig, "bell")
+
+
 if __name__ == "__main__":
     FIG.mkdir(exist_ok=True, parents=True)
     profile(pd.read_csv(DATA / "state_full" / "programs.csv"))
     exact()
     main_results()
     drift()
+    bell_results()
     scaling()
