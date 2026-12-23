@@ -1,0 +1,11 @@
+numpy==2.4.6
+scipy==1.17.1
+numba==0.68.0
+networkx==3.6.1
+pandas==2.3.3
+qiskit==2.4.2
+qiskit-ibm-runtime==0.40.1
+stim==1.15.0
+matplotlib==3.10.9
+ortools==9.15.6755
+requests==2.34.2

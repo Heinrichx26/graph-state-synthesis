@@ -1,0 +1,17 @@
+article/
+**/__pycache__/
+**/.cache/
+.ruff_cache/
+*.tmp
+*.pyc
+data/dynamic_circuits/literature/
+data/dynamic_circuits/bus/runtime-*/
+results/dynamic_circuits/bus/state_drift_smoke/
+results/dynamic_circuits/bus/state_pairs_smoke/
+results/dynamic_circuits/bus/state_study_smoke/
+results/dynamic_circuits/bus/state_full/*.csv
+!results/dynamic_circuits/bus/state_full/programs.csv
+results/dynamic_circuits/bus/state_smoke/*.csv
+!results/dynamic_circuits/bus/state_smoke/programs.csv
+results/dynamic_circuits/bus/state_drift_full/*.csv
+!results/dynamic_circuits/bus/state_drift_full/programs.csv
